@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Mixtape Club — design tokens
+   "Analog soul, modern polish": warm coral/teal/gold identity,
+   layered surfaces, soft elevation, tactile motion.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* Core palette */
+  --background: #111014;
+  --foreground: #fff6e7;
+  --muted: #b7aa99;
+
+  /* Layered surfaces (elevation 0 → 3) */
+  --panel: #1a181f;
+  --panel-strong: #25212a;
+  --surface: #1a181f;
+  --surface-raised: #221f29;
+  --surface-overlay: #2b2733;
+  --line: #3c3540;
+  --line-soft: #2a2630;
+
+  /* Accents */
+  --accent: #ef6b57;
+  --accent-2: #38c6bb;
+  --accent-3: #efbd48;
+  --danger: #ff6f7a;
+
+  /* Signature gradients + glows */
+  --gradient-warm: linear-gradient(135deg, #ef6b57 0%, #efbd48 100%);
+  --gradient-tape: linear-gradient(135deg, #ef6b57 0%, #f0894f 45%, #efbd48 100%);
+  --gradient-night: linear-gradient(160deg, #25212a 0%, #16141a 100%);
+  --glow-accent: 0 0 0 1px color-mix(in oklab, var(--accent) 35%, transparent),
+    0 18px 40px -18px color-mix(in oklab, var(--accent) 55%, transparent);
+  --glow-teal: 0 14px 36px -18px color-mix(in oklab, var(--accent-2) 60%, transparent);
+
+  /* Elevation shadows (tuned for dark) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 6px 18px -8px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+
+  /* Radius scale */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  /* Motion */
+  --dur-fast: 130ms;
+  --dur: 220ms;
+  --dur-slow: 420ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #f7edda;
+  --foreground: #151419;
+  --muted: #70665d;
+
+  --panel: #fffaf0;
+  --panel-strong: #efe3cf;
+  --surface: #fffaf0;
+  --surface-raised: #fdf4e4;
+  --surface-overlay: #f4e8d3;
+  --line: #dfd0bd;
+  --line-soft: #ece0cd;
+
+  --accent: #df5f4f;
+  --accent-2: #1f908a;
+  --accent-3: #b78321;
+  --danger: #c83f4b;
+
+  --gradient-warm: linear-gradient(135deg, #df5f4f 0%, #d99a2f 100%);
+  --gradient-tape: linear-gradient(135deg, #df5f4f 0%, #df7d44 45%, #cf991f 100%);
+  --gradient-night: linear-gradient(160deg, #fffaf0 0%, #f2e6d1 100%);
+  --glow-accent: 0 0 0 1px color-mix(in oklab, var(--accent) 30%, transparent),
+    0 18px 40px -20px color-mix(in oklab, var(--accent) 45%, transparent);
+  --glow-teal: 0 14px 36px -20px color-mix(in oklab, var(--accent-2) 45%, transparent);
+
+  --shadow-sm: 0 1px 2px rgba(74, 56, 30, 0.12);
+  --shadow-md: 0 8px 20px -10px rgba(74, 56, 30, 0.22);
+  --shadow-lg: 0 26px 60px -26px rgba(74, 56, 30, 0.3);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-panel: var(--panel);
+  --color-panel-strong: var(--panel-strong);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+  --color-danger: var(--danger);
+
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --font-sans: var(--font-geist), "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "Geist Mono Fallback", ui-monospace, monospace;
+  --font-display: var(--font-oswald), "Avenir Next Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-label: var(--font-caveat), ui-rounded, "Comic Sans MS", cursive;
+
+  /* Registered animations → Tailwind `animate-*` utilities */
+  --animate-fade-up: fade-up var(--dur-slow) var(--ease-out) both;
+  --animate-scale-in: scale-in var(--dur) var(--ease-spring) both;
+  --animate-pop: pop var(--dur-fast) var(--ease-spring);
+  --animate-tape-spin: tape-spin 1.6s linear infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-rise: rise var(--dur-slow) var(--ease-out) both;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.005em;
+}
+
+.font-label {
+  font-family: var(--font-label);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 55%, transparent);
+  color: var(--foreground);
+}
+
+/* One-shot crossfade applied while toggling theme (added/removed by JS). */
+.theme-anim,
+.theme-anim *:not(svg *) {
+  transition:
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out) !important;
+}
+
+/* ============================================================
+   Texture — subtle film grain for hero surfaces.
+   Apply `.grain` to a `relative overflow-hidden` element.
+   ============================================================ */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   Keyframes
+   ============================================================ */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes tape-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -120% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+/* Stagger helper: set `--stagger` (index) on a `.animate-fade-up`/`.animate-rise` child */
+[style*="--stagger"] {
+  animation-delay: calc(var(--stagger) * 70ms);
+}
+
+/* ============================================================
+   Reduced motion — every signature animation degrades to static.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

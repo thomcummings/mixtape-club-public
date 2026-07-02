@@ -1,0 +1,56 @@
+[
+  {
+    "round": 1,
+    "title": "Opening Night",
+    "artist": "Fleetwood Mac",
+    "song": "The Chain",
+    "album": "Rumours",
+    "submitter": "Member1",
+    "score": 6
+  },
+  {
+    "round": 1,
+    "title": "Opening Night",
+    "artist": "Talking Heads",
+    "song": "This Must Be the Place (Naive Melody)",
+    "album": "Speaking in Tongues",
+    "submitter": "Member2",
+    "score": 5
+  },
+  {
+    "round": 1,
+    "title": "Opening Night",
+    "artist": "David Bowie",
+    "song": "Heroes",
+    "album": "\"Heroes\"",
+    "submitter": "Member3",
+    "score": 4
+  },
+  {
+    "round": 2,
+    "title": "Late Nights",
+    "artist": "Nina Simone",
+    "song": "Feeling Good",
+    "album": "I Put a Spell on You",
+    "submitter": "Member2",
+    "score": 6
+  },
+  {
+    "round": 2,
+    "title": "Late Nights",
+    "artist": "Radiohead",
+    "song": "Nude",
+    "album": "In Rainbows",
+    "submitter": "Member1",
+    "score": 3
+  },
+  {
+    "round": 2,
+    "title": "Late Nights",
+    "artist": "Portishead",
+    "song": "Glory Box",
+    "album": "Dummy",
+    "submitter": "Member3",
+    "score": 5
+  }
+]
