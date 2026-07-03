@@ -241,5 +241,4 @@ npm run build        # production build
 
 ## License
 
-No license is included yet. If you plan to share your fork publicly, add a
-`LICENSE` file (for example MIT) so others know how they may use it.
+Released under the [MIT License](LICENSE).
